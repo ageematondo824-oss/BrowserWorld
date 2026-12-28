@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b20">
+<title>BROWSER WORLD</title>
+
+<style>
+:root{
+ --bg:#090c20;
+ --panel:#151a35;
+ --panel2:#202746;
+ --text:#ffffff;
+ --muted:#9ca9cc;
+ --blue:#13baff;
+ --purple:#823bff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+}
+body.light{
+ --bg:#eef1fa;
+ --panel:#ffffff;
+ --panel2:#e5eafa;
+ --text:#141a32;
+ --muted:#66718c;
+}
+.app{
+ max-width:650px;
+ margin:auto;
+ padding:20px 17px 100px;
+}
+header{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:45px;
+}
+.logo{
+ width:53px;
+ height:53px;
+ display:grid;
+ place-items:center;
+ border-radius:17px;
+ background:linear-gradient(135deg,#04c5ff,#5125e8);
+ box-shadow:0 0 25px #287aff55;
+ font-size:22px;
+ font-weight:900;
+}
+.brand{font-size:18px;font-weight:900;letter-spacing:1px}
+.slogan{font-size:10px;color:var(--muted);margin-top:5px}
+.settings{
+ margin-left:auto;
+ border:0;
+ border-radius:50%;
+ width:42px;height:42px;
+ background:var(--panel2);
+ color:var(--text);
+ font-size:20px;
+}
+.hero{text-align:center;margin-bottom:28px}
+.hero h1{font-size:30px;margin:0 0 10px}
+.hero h1 span{
+ background:linear-gradient(90deg,#13caff,#b06aff);
+ color:transparent;
+ background-clip:text;
+}
+.hero p{color:var(--muted);font-size:13px}
+.search{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:var(--panel);
+ padding:7px 8px 7px 15px;
+ border-radius:17px;
+ border:1px solid #34416c;
+ box-shadow:0 8px 30px #0003;
+}
+.search .google{font-size:22px;font-weight:bold;color:#40a4ff}
+.search input{
+ flex:1;min-width:0;
+ border:0;outline:0;
+ background:transparent;
+ color:var(--text);
+ font-size:14px;
+}
+.search button{
+ border:0;border-radius:12px;
+ background:linear-gradient(135deg,var(--blue),var(--purple));
+ color:white;font-weight:bold;
+ padding:12px 17px;
+}
+.hint{text-align:center;color:var(--muted);font-size:11px;margin:12px}
+.section{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:32px 2px 17px;
+}
+.section h2{font-size:16px;margin:0}
+.section button{
+ border:0;background:none;
+ color:var(--blue);font-size:12px;
+}
+.sites{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:23px 9px;
+}
+.site{
+ border:0;
+ background:none;
+ color:var(--text);
+ text-align:center;
+ font-size:11px;
+ cursor:pointer;
+ min-width:0;
+}
+.site-icon{
+ width:58px;height:58px;
+ margin:0 auto 8px;
+ display:grid;place-items:center;
+ border-radius:19px;
+ background:var(--panel);
+ border:1px solid #303b61;
+ font-size:24px;
+ font-weight:bold;
+}
+.site-name{
+ display:block;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.add .site-icon{color:var(--blue);font-size:30px}
+.cards{display:grid;gap:12px}
+.card{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ padding:15px;
+ border-radius:17px;
+ background:var(--panel);
+ border:1px solid #29345a;
+ color:var(--text);
+ text-decoration:none;
+}
+.card-icon{
+ width:48px;height:48px;
+ display:grid;place-items:center;
+ border-radius:14px;
+ background:linear-gradient(135deg,#123b79,#6924ae);
+ font-size:23px;
+}
+.card h3{font-size:13px;margin:0 0 5px}
+.card p{font-size:11px;color:var(--muted);margin:0}
+.tools{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.tool{
+ border:1px solid #29345a;
+ background:var(--panel);
+ color:var(--text);
+ border-radius:15px;
+ padding:15px 5px;
+ text-align:center;
+ font-size:12px;
+}
+.tool span{display:block;font-size:22px;margin-bottom:8px}
+.bottom{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ display:flex;
+ justify-content:center;
+ background:var(--panel);
+ border-top:1px solid #303a60;
+ padding:10px 5px 15px;
+}
+.bottom button{
+ flex:1;max-width:110px;
+ border:0;background:none;
+ color:var(--muted);
+ font-size:11px;
+}
+.bottom span{display:block;font-size:21px;margin-bottom:5px;color:var(--text)}
+.toast{
+ position:fixed;
+ bottom:85px;left:50%;
+ transform:translateX(-50%);
+ background:#26345d;color:white;
+ padding:12px 18px;
+ border-radius:12px;
+ display:none;font-size:12px;
+ z-index:10;
+}
+footer{text-align:center;color:var(--muted);font-size:10px;margin-top:35px}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <div class="logo">BW</div>
+ <div>
+  <div class="brand">BROWSER WORLD</div>
+  <div class="slogan">YOUR WORLD. YOUR BROWSER.</div>
+ </div>
+ <button class="settings" onclick="toggleTheme()">⚙</button>
+</header>
+
+<section class="hero">
+ <h1>Explore <span>le monde.</span></h1>
+ <p>Tout Internet dans un seul navigateur.</p>
+</section>
+
+<form class="search" id="searchForm">
+ <div class="google">G</div>
+ <input id="searchInput"
+ placeholder="Rechercher ou saisir une adresse..."
+ autocomplete="off">
+ <button type="submit">GO</button>
+</form>
+<div class="hint">Recherche rapide avec Google</div>
+
+<div class="section">
+ <h2>Sites populaires</h2>
+ <button onclick="showAdd()">＋ Ajouter un site</button>
+</div>
+
+<div class="sites" id="sites"></div>
+
+<div class="section">
+ <h2>Découvrir Internet</h2>
+</div>
+
+<div class="cards">
+ <a class="card" href="https://news.google.com">
+  <div class="card-icon">🌍</div>
+  <div><h3>Actualités du monde</h3>
+  <p>Les informations internationales.</p></div>
+ </a>
+
+ <a class="card" href="https://www.wikipedia.org">
+  <div class="card-icon">📚</div>
+  <div><h3>Connaissances</h3>
+  <p>Apprendre et découvrir.</p></div>
+ </a>
+
+ <a class="card" href="https://www.youtube.com">
+  <div class="card-icon">▶</div>
+  <div><h3>Divertissement</h3>
+  <p>Découvrir des vidéos.</p></div>
+ </a>
+</div>
+
+<div class="section">
+ <h2>Outils du navigateur</h2>
+</div>
+
+<div class="tools">
+ <button class="tool" onclick="history.back()">
+  <span>‹</span>Retour
+ </button>
+ <button class="tool" onclick="location.reload()">
+  <span>⟳</span>Actualiser
+ </button>
+ <button class="tool" onclick="showHistory()">
+  <span>◷</span>Historique
+ </button>
+</div>
+
+<footer>
+ BROWSER WORLD © 2026<br>
+ Explore the world with BW.
+</footer>
+</div>
+
+<nav class="bottom">
+ <button onclick="location.href='https://www.google.com'">
+  <span>⌂</span>Accueil
+ </button>
+ <button onclick="document.getElementById('searchInput').focus()">
+  <span>⌕</span>Recherche
+ </button>
+ <button onclick="showHistory()">
+  <span>◷</span>Historique
+ </button>
+ <button onclick="toggleTheme()">
+  <span>◐</span>Thème
+ </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const defaults=[
+ ["Google","G","https://google.com","#ffffff"],
+ ["YouTube","▶","https://youtube.com","#ff3333"],
+ ["Facebook","f","https://facebook.com","#1877f2"],
+ ["TikTok","♪","https://tiktok.com","#222222"],
+ ["Instagram","◎","https://instagram.com","#d34c9c"],
+ ["Wikipedia","W","https://wikipedia.org","#ffffff"],
+ ["Gmail","✉","https://gmail.com","#e34b42"],
+ ["GitHub","⌘","https://github.com","#555555"],
+ ["WhatsApp","☏","https://web.whatsapp.com","#159b60"],
+ ["Microsoft","M","https://microsoft.com","#1479d1"],
+ ["Amazon","a","https://amazon.com","#ff9900"],
+ ["Reddit","R","https://reddit.com","#ff5722"]
+];
+
+function getSites(){
+ try{
+  return JSON.parse(localStorage.getItem("bw_sites"))||defaults;
+ }catch(e){return defaults}
+}
+
+function saveSites(sites){
+ localStorage.setItem("bw_sites",JSON.stringify(sites));
+}
+
+function renderSites(){
+ const container=document.getElementById("sites");
+ container.innerHTML="";
+ getSites().forEach((site,index)=>{
+  const button=document.createElement("button");
+  button.className="site";
+  const icon=document.createElement("div");
+  icon.className="site-icon";
+  icon.textContent=site[1];
+  icon.style.color=site[3];
+  const name=document.createElement("span");
+  name.className="site-name";
+  name.textContent=site[0];
+  button.append(icon,name);
+  button.onclick=()=>openSite(site[2]);
+  button.oncontextmenu=(e)=>{
+   e.preventDefault();
+   if(index>=defaults.length && confirm("Supprimer ce site ?")){
+    const sites=getSites();
+    sites.splice(index,1);
+    saveSites(sites);
+    renderSites();
+   }
+  };
+  container.appendChild(button);
+ });
+ const add=document.createElement("button");
+ add.className="site add";
+ add.innerHTML='<div class="site-icon">＋</div><span>Ajouter</span>';
+ add.onclick=showAdd;
+ container.appendChild(add);
+}
+
+function openSite(url){
+ window.location.href=url;
+}
+
+function searchWeb(value){
+ value=value.trim();
+ if(!value)return;
+ let url;
+ if(/^https?:\/\//i.test(value)){
+  url=value;
+ }else if(/^[\w-]+(\.[\w-]+)+([/?#].*)?$/i.test(value)){
+  url="https://"+value;
+ }else{
+  url="https://www.google.com/search?q="+encodeURIComponent(value);
+ }
+ const historyList=JSON.parse(localStorage.getItem("bw_history")||"[]");
+ historyList.unshift(value);
+ localStorage.setItem("bw_history",JSON.stringify(historyList.slice(0,50)));
+ openSite(url);
+}
+
+document.getElementById("searchForm").onsubmit=e=>{
+ e.preventDefault();
+ searchWeb(document.getElementById("searchInput").value);
+};
+
+function showAdd(){
+ const name=prompt("Nom du site :");
+ if(!name)return;
+ let url=prompt("Adresse du site :");
+ if(!url)return;
+ if(!/^https?:\/\//i.test(url))url="https://"+url;
+ try{
+  const parsed=new URL(url);
+  if(!["http:","https:"].includes(parsed.protocol))throw Error();
+  const sites=getSites();
+  sites.push([name,"↗",parsed.href,"#16baff"]);
+  saveSites(sites);
+  renderSites();
+  notify("Site ajouté avec succès !");
+ }catch(e){notify("Adresse invalide !")}
+}
+
+function showHistory(){
+ const list=JSON.parse(localStorage.getItem("bw_history")||"[]");
+ if(!list.length){notify("Aucun historique disponible");return}
+ alert("Historique des recherches :\n\n"+list.slice(0,20).join("\n"));
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("bw_theme",
+ document.body.classList.contains("light")?"light":"dark");
+}
+
+function notify(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(window.bwTimer);
+ window.bwTimer=setTimeout(()=>el.style.display="none",2500);
+}
+
+if(localStorage.getItem("bw_theme")==="light"){
+ document.body.classList.add("light");
+}
+renderSites();
+</script>
+</body>
+</html>
